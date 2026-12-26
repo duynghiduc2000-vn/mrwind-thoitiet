@@ -60,7 +60,12 @@ dt{font:600 1.2rem/1.25 "Playfair Display",serif}
 <div class="wheelbox"><div class="kim"></div><div id="wheel"></div></div>
 <button type="button" class="btn" id="spin">Quay ngay</button><p id="kq" aria-live="polite"></p>
 <p class="note">Mỗi ngày, mỗi IP có 3 lượt quay.<br>Tối đa <span id="max">5</span> mã trúng thưởng mỗi ngày.<br><b id="left"></b></p></section>
-<h2 id="tai">Tải về máy</h2><img class="logo nho" src="img/icon.png" alt="" width="64" height="64"><div class="get"><a class="btn" href="https://github.com/duynghiduc2000-vn/thoi-tiet-updates/releases/download/v15.2/app-release.apk">Tải bản tri ân v15.2</a><a class="btn alt" href="https://drive.google.com/file/d/1qYQm8EM2HnqwqH2PifvRkNJD-Z6nywrq/view?usp=drivesdk">Tải bản miễn phí v14</a></div><p class="code"><span>Bản tri ân cần code (từ 9997đ/code),</span><span>liên hệ <a href="https://www.facebook.com/share/1G6dbPu1MN/">tác giả trên Facebook</a> để nhận code.</span></p><img class="qr" src="img/qr.png" alt="Mã QR mở trang này"><p class="qrt">Quét để mở trên điện thoại</p>
+<h2 id="tai">Tải về máy</h2><img class="logo nho" src="img/icon.png" alt="" width="64" height="64"><div class="get"><a class="btn" href="https://github.com/duynghiduc2000-vn/thoi-tiet-updates/releases/download/v15.2/app-release.apk">Tải bản tri ân v15.2</a><a class="btn alt" href="https://drive.google.com/file/d/1qYQm8EM2HnqwqH2PifvRkNJD-Z6nywrq/view?usp=drivesdk">Tải bản miễn phí v14</a></div><p class="code"><span>Bản tri ân cần code (từ 9997đ/code),</span><span>liên hệ <a href="https://www.facebook.com/share/1G6dbPu1MN/">tác giả trên Facebook</a> để nhận code.</span></p>
+<details id="baoquan"><summary>🔑 Hướng dẫn bảo quản mã mở khóa</summary>
+<p><small>Áp dụng từ phiên bản v15.3</small></p>
+<ul><li>Sau khi nhận mã mở khóa hoặc update lên phiên bản v15.3, một file sao lưu mã mở khóa được sao lưu tại thư mục: <b>download/mrwind-app/unlock-code</b>. Hãy giữ kĩ file này nhé.</li>
+<li>Nếu bạn gỡ app hoặc khôi phục cài đặt gốc thiết bị, dùng file này để mở khóa lại.</li>
+<li>Trong trường hợp không thể dùng file sao lưu để mở khóa (do đổi mã máy), vui lòng gửi mã sao lưu này cho tác giả để nhận mã mới. (Lưu ý: mã sao lưu này chỉ bao gồm mã mở khóa, không bao gồm thông tin cá nhân)</li></ul></details><img class="qr" src="img/qr.png" alt="Mã QR mở trang này"><p class="qrt">Quét để mở trên điện thoại</p>
 </main><script>
 const n=new Date();
 wd.textContent=n.toLocaleDateString('vi-VN',{weekday:'long'});
@@ -266,4 +271,5 @@ let i=d.win?L.findIndex(t=>d.prize.endsWith(t.toLowerCase())):[1,3,5,7][Math.ran
 deg+=1800+((360-i*45-deg%360)+360)%360;W.style.transform=`rotate(${deg}deg)`;
 setTimeout(()=>{left();show(d);if(d.code){put('vq_win',JSON.stringify(d));put('vq_all',JSON.stringify([...old(),d]))}list(d.code);B.disabled=false},4100);
 }catch(e){K.textContent='Không kết nối được, bạn thử lại sau nhé.';B.disabled=false}};})();
-</script><style>#kq .sc{display:block;margin:8px auto;padding:9px 20px;font:inherit;border-radius:99px;border:1px solid var(--line);background:var(--panel);color:var(--fg);cursor:pointer}</style></body></html>
+</script><style>#kq .sc{display:block;margin:8px auto;padding:9px 20px;font:inherit;border-radius:99px;border:1px solid var(--line);background:var(--panel);color:var(--fg);cursor:pointer}</style><style>#baoquan{max-width:640px;margin:18px auto;padding:14px 18px;border:1px solid var(--line);border-radius:18px;background:var(--panel);text-align:left}
+#baoquan summary{cursor:pointer;font-weight:600;color:var(--fg)}#baoquan li{margin-bottom:8px;color:var(--soft);font-size:.9rem}#baoquan ul{padding-left:20px;margin:8px 0 0}#baoquan b{color:var(--fg);overflow-wrap:anywhere}#baoquan p{margin:6px 0 0;color:var(--soft)}</style></body></html>
