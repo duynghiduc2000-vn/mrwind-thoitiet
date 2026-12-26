@@ -59,7 +59,7 @@ dt{font:600 1.2rem/1.25 "Playfair Display",serif}
 <section id="quay"><h2>Vòng quay may mắn</h2>
 <div class="wheelbox"><div class="kim"></div><div id="wheel"></div></div>
 <button type="button" class="btn" id="spin">Quay ngay</button><p id="kq" aria-live="polite"></p>
-<p class="note">Mỗi ngày, mỗi IP có 1 lượt quay.<br>Tối đa <span id="max">5</span> mã trúng thưởng mỗi ngày.<br><b id="left"></b></p></section>
+<p class="note">Mỗi ngày, mỗi IP có 3 lượt quay.<br>Tối đa <span id="max">5</span> mã trúng thưởng mỗi ngày.<br><b id="left"></b></p></section>
 <h2 id="tai">Tải về máy</h2><img class="logo nho" src="img/icon.png" alt="" width="64" height="64"><div class="get"><a class="btn" href="https://github.com/duynghiduc2000-vn/thoi-tiet-updates/releases/download/v15.2/app-release.apk">Tải bản tri ân v15.2</a><a class="btn alt" href="https://drive.google.com/file/d/1qYQm8EM2HnqwqH2PifvRkNJD-Z6nywrq/view?usp=drivesdk">Tải bản miễn phí v14</a></div><p class="code"><span>Bản tri ân cần code (từ 9997đ/code),</span><span>liên hệ <a href="https://www.facebook.com/share/1G6dbPu1MN/">tác giả trên Facebook</a> để nhận code.</span></p><img class="qr" src="img/qr.png" alt="Mã QR mở trang này"><p class="qrt">Quét để mở trên điện thoại</p>
 </main><script>
 const n=new Date();
@@ -251,7 +251,7 @@ const L=['Vĩnh viễn','Trượt','3 ngày','Trượt','7 ngày','Trượt','15
 L.forEach((t,i)=>{const s=document.createElement('span');s.textContent=t;s.style.transform=`rotate(${i*45}deg)`;W.appendChild(s)});
 const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 let id=get('vq_id');if(!id){id=Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('');put('vq_id',id)}
-const show=d=>{K.textContent=d.message;if(d.code){const b=document.createElement('b'),s=document.createElement('span'),a=document.querySelector('.code a');b.textContent=d.code;s.textContent='Chụp lại hoặc sao chép mã rồi gửi tác giả để nhận code. ';K.append(b,s);if(a){const l=a.cloneNode();l.textContent='Mở Facebook';K.append(l)}}};
+const show=d=>{K.textContent=d.message;if(d.code){const b=document.createElement('b'),s=document.createElement('span'),a=document.querySelector('.code a');b.textContent=d.code;s.textContent='Chụp lại hoặc sao chép mã rồi gửi tác giả để nhận code. ';const c=document.createElement('button');c.type='button';c.className='sc';c.textContent='📋 Sao chép mã';c.onclick=async()=>{try{await navigator.clipboard.writeText(d.code);c.textContent='✅ Đã sao chép'}catch(e){getSelection().selectAllChildren(b);c.textContent='Nhấn giữ vào mã để chép'}};K.append(b,c,s);if(a){const l=a.cloneNode();l.textContent='Mở Facebook';K.append(l)}}};
 try{const w=JSON.parse(get('vq_win'));if(w&&w.code)show(w)}catch(e){}
 let deg=0;
 const left=()=>fetch(API.replace('/spin','/left'),{cache:'no-store'}).then(r=>r.json()).then(d=>{if(typeof d.left!=='number')return;document.getElementById('max').textContent=d.quota;document.getElementById('left').textContent=`Mã trúng còn lại hôm nay: ${d.left}/${d.quota}`}).catch(()=>{});
@@ -263,4 +263,4 @@ let i=d.win?L.findIndex(t=>d.prize.endsWith(t.toLowerCase())):[1,3,5,7][Math.ran
 deg+=1800+((360-i*45-deg%360)+360)%360;W.style.transform=`rotate(${deg}deg)`;
 setTimeout(()=>{left();show(d);if(d.code)put('vq_win',JSON.stringify(d))},4100);
 }catch(e){K.textContent='Không kết nối được, bạn thử lại sau nhé.';B.disabled=false}};})();
-</script></body></html>
+</script><style>#kq .sc{display:block;margin:8px auto;padding:9px 20px;font:inherit;border-radius:99px;border:1px solid var(--line);background:var(--panel);color:var(--fg);cursor:pointer}</style></body></html>
