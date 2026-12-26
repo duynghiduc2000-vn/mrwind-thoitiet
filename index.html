@@ -254,13 +254,16 @@ let id=get('vq_id');if(!id){id=Array.from(crypto.getRandomValues(new Uint8Array(
 const show=d=>{K.textContent=d.message;if(d.code){const b=document.createElement('b'),s=document.createElement('span'),a=document.querySelector('.code a');b.textContent=d.code;s.textContent='Chụp lại hoặc sao chép mã rồi gửi tác giả để nhận code. ';const c=document.createElement('button');c.type='button';c.className='sc';c.textContent='📋 Sao chép mã';c.onclick=async()=>{try{await navigator.clipboard.writeText(d.code);c.textContent='✅ Đã sao chép'}catch(e){getSelection().selectAllChildren(b);c.textContent='Nhấn giữ vào mã để chép'}};K.append(b,c,s);if(a){const l=a.cloneNode();l.textContent='Mở Facebook';K.append(l)}}};
 try{const w=JSON.parse(get('vq_win'));if(w&&w.code)show(w)}catch(e){}
 let deg=0;
+const old=()=>{try{return JSON.parse(get('vq_all'))||[]}catch(e){return[]}};
+const list=skip=>{const a=old().filter(x=>x.code!==skip);if(!a.length)return;const s=document.createElement('small');s.style.display='block';s.style.userSelect='text';s.textContent='Mã đã trúng trước đó: '+a.map(x=>`${x.code} (${x.prize})`).join(', ');K.append(s)};
+try{const w=JSON.parse(get('vq_win'));if(w&&w.code&&!old().some(x=>x.code===w.code))put('vq_all',JSON.stringify([...old(),w]))}catch(e){}
 const left=()=>fetch(API.replace('/spin','/left'),{cache:'no-store'}).then(r=>r.json()).then(d=>{if(typeof d.left!=='number')return;document.getElementById('max').textContent=d.quota;document.getElementById('left').textContent=`Mã trúng còn lại hôm nay: ${d.left}/${d.quota}`}).catch(()=>{});
 left();
 B.onclick=async()=>{B.disabled=true;K.textContent='Đang quay…';
 try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({device:id})}),d=await r.json();
-if(!r.ok||d.used){K.textContent=d.message;B.disabled=!!d.used;return}
+if(!r.ok||d.used){K.textContent=d.message;list();B.disabled=!!d.used;return}
 let i=d.win?L.findIndex(t=>d.prize.endsWith(t.toLowerCase())):[1,3,5,7][Math.random()*4|0];
 deg+=1800+((360-i*45-deg%360)+360)%360;W.style.transform=`rotate(${deg}deg)`;
-setTimeout(()=>{left();show(d);if(d.code)put('vq_win',JSON.stringify(d))},4100);
+setTimeout(()=>{left();show(d);if(d.code){put('vq_win',JSON.stringify(d));put('vq_all',JSON.stringify([...old(),d]))}list(d.code);B.disabled=false},4100);
 }catch(e){K.textContent='Không kết nối được, bạn thử lại sau nhé.';B.disabled=false}};})();
 </script><style>#kq .sc{display:block;margin:8px auto;padding:9px 20px;font:inherit;border-radius:99px;border:1px solid var(--line);background:var(--panel);color:var(--fg);cursor:pointer}</style></body></html>
