@@ -59,7 +59,7 @@ dt{font:600 1.2rem/1.25 "Playfair Display",serif}
 <section id="quay"><h2>Vòng quay may mắn</h2>
 <div class="wheelbox"><div class="kim"></div><div id="wheel"></div></div>
 <button type="button" class="btn" id="spin">Quay ngay</button><p id="kq" aria-live="polite"></p>
-<p class="note">Mỗi ngày, mỗi IP có 3 lượt quay.<br>Tối đa <span id="max">5</span> mã trúng thưởng mỗi ngày.<br><b id="left"></b></p></section>
+<p class="note">Mỗi ngày, mỗi IP có 3 lượt quay.<br><b id="left"></b></p></section>
 <h2 id="tai">Tải về máy</h2><img class="logo nho" src="img/icon.png" alt="" width="64" height="64"><div class="get"><a class="btn" href="https://github.com/duynghiduc2000-vn/thoi-tiet-updates/releases/download/v15.2/app-release.apk">Tải bản tri ân v15.2</a><a class="btn alt" href="https://drive.google.com/file/d/1qYQm8EM2HnqwqH2PifvRkNJD-Z6nywrq/view?usp=drivesdk">Tải bản miễn phí v14</a></div><p class="code"><span>Bản tri ân cần code (từ 9997đ/code),</span><span>liên hệ <a href="https://www.facebook.com/share/1G6dbPu1MN/">tác giả trên Facebook</a> để nhận code.</span></p>
 <details id="baoquan"><summary>🔑 Hướng dẫn bảo quản mã mở khóa</summary>
 <p><small>Áp dụng từ phiên bản v15.3</small></p>
@@ -262,7 +262,7 @@ let deg=0;
 const old=()=>{try{return JSON.parse(get('vq_all'))||[]}catch(e){return[]}};
 const list=skip=>{const a=old().filter(x=>x.code!==skip);if(!a.length)return;const s=document.createElement('small');s.style.display='block';s.style.userSelect='text';s.textContent='Mã đã trúng trước đó: '+a.map(x=>`${x.code} (${x.prize})`).join(', ');K.append(s)};
 try{const w=JSON.parse(get('vq_win'));if(w&&w.code&&!old().some(x=>x.code===w.code))put('vq_all',JSON.stringify([...old(),w]))}catch(e){}
-const left=()=>fetch(API.replace('/spin','/left'),{cache:'no-store'}).then(r=>r.json()).then(d=>{if(typeof d.left!=='number')return;document.getElementById('max').textContent=d.quota;document.getElementById('left').textContent=`Mã trúng còn lại hôm nay: ${d.left}/${d.quota}`}).catch(()=>{});
+const left=()=>fetch(API.replace('/spin','/left'),{cache:'no-store'}).then(r=>r.json()).then(d=>{if(typeof d.left!=='number')return;document.getElementById('left').textContent=`Mã vĩnh viễn còn lại hôm nay: ${d.left}/${d.quota}`}).catch(()=>{});
 left();
 B.onclick=async()=>{B.disabled=true;K.textContent='Đang quay…';
 try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({device:id})}),d=await r.json();
