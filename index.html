@@ -278,4 +278,34 @@ setTimeout(()=>{left();show(d);if(d.code){put('vq_win',JSON.stringify(d));put('v
 #moi ul{padding-left:20px;margin:10px 0}#moi li{margin-bottom:6px;font-size:.9rem;color:var(--soft)}#moi b{color:var(--fg)}
 #moi .clp{display:flex;gap:10px;overflow-x:auto;margin:10px 0;justify-content:safe center}#moi figure{flex:0 0 min(200px,62%);margin:0;text-align:center}
 #moi .clp img{width:100%;height:auto;box-shadow:none;border-radius:0}#moi figcaption{font-size:.8rem;color:var(--soft)}
-#moi table{width:100%;border-collapse:collapse;font-size:.82rem;color:var(--soft)}#moi td,#moi th{border:1px solid var(--line);padding:6px;vertical-align:top}</style></body></html>
+#moi table{width:100%;border-collapse:collapse;font-size:.82rem;color:var(--soft)}#moi td,#moi th{border:1px solid var(--line);padding:6px;vertical-align:top}</style><style>#sn{position:absolute;left:0;right:0;top:0;z-index:30;display:block;overflow:hidden;white-space:nowrap;padding:calc(10px + env(safe-area-inset-top,0px)) 0 10px;background:none;font-family:inherit;font-weight:700;font-size:1.05rem;text-decoration:none;color:#9d1457;--g1:#fff;--g2:#ff5fa2}
+html.night #sn{color:#ffe9a3;--g1:#ffb300;--g2:#ff7a00}
+#sn span{display:inline-block;padding-left:100%;animation:snchay 13s linear infinite,snsang 1.2s ease-in-out infinite}@keyframes snchay{to{transform:translateX(-100%)}}
+@keyframes snsang{0%,100%{text-shadow:0 0 2px var(--g1)}50%{text-shadow:0 0 6px var(--g1),0 0 12px var(--g2),0 0 20px var(--g2)}}
+#sncv{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:25}body.sn{padding-top:44px}
+@media(prefers-reduced-motion:reduce){#sn{white-space:normal;text-align:center}#sn span{animation:none;padding:0 12px;text-shadow:0 0 8px var(--g2)}#sncv{display:none}}#sn{--mau:#d1004f,#c45100,#08803c,#0064c8,#7b1fc9,#d1004f;--g:#fff}
+html.night #sn{--mau:#ff6b9d,#ffd93d,#6bff95,#5ce1ff,#c79bff,#ff6b9d;--g:#ffffffaa}
+#sn span{background:linear-gradient(90deg,var(--mau)) 0 0/280px 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none;animation:snchay 13s linear infinite,snmau 1.6s linear infinite,snsang 1s ease-in-out infinite}
+#sn i{font-style:normal;-webkit-text-fill-color:#000;color:#000}
+@keyframes snmau{to{background-position:280px 0}}
+@keyframes snsang{0%,100%{filter:drop-shadow(0 0 1px var(--g))}50%{filter:drop-shadow(0 0 7px var(--g)) brightness(1.15)}}
+@media(prefers-reduced-motion:reduce){#sn span{animation:none;text-shadow:none}}
+</style>
+<script>
+(()=>{const vn=new Date(Date.now()+7*3600e3);
+if(!((vn.getUTCMonth()===11&&vn.getUTCDate()===31)||location.hash==='#sinhnhat'))return;
+const a=document.createElement('a'),t=document.createElement('span'),fb=document.querySelector('.code a');
+a.id='sn';t.innerHTML='Hôm nay là sinh nhật admin <i>🎂🎂🎂</i>. Hãy chúc mừng anh ấy nhé.';a.appendChild(t);
+if(fb){a.href=fb.href;a.target='_blank';a.rel='noopener'}
+document.body.prepend(a);document.body.classList.add('sn');
+const c=document.createElement('canvas');c.id='sncv';document.body.appendChild(c);const g=c.getContext('2d'),R=Math.random;
+const size=()=>{c.width=innerWidth;c.height=innerHeight};size();addEventListener('resize',size);
+const col=['#e0483e','#ffcc33','#3aa0ff','#47b86b','#c2378f','#ff8a3d'];
+const P=Array.from({length:90},()=>({x:R()*innerWidth,y:R()*innerHeight,v:1+R()*2,a:R()*6,w:5+R()*6,c:col[R()*6|0]}));
+const B=Array.from({length:6},(_,i)=>({x:(i+.5)/6,y:innerHeight*(1+R()),v:.6+R()*.8,c:col[i]}));
+(function draw(){requestAnimationFrame(draw);g.clearRect(0,0,c.width,c.height);
+for(const p of P){p.y+=p.v;p.a+=.05;if(p.y>c.height){p.y=-10;p.x=R()*c.width}g.save();g.translate(p.x+Math.sin(p.a)*14,p.y);g.rotate(p.a);g.fillStyle=p.c;g.fillRect(-p.w/2,-3,p.w,6*Math.abs(Math.cos(p.a))+1);g.restore()}
+g.globalAlpha=.8;for(const b of B){b.y-=b.v;if(b.y<-90)b.y=c.height+60+R()*300;const x=b.x*c.width+Math.sin(b.y/60)*12;
+g.strokeStyle='#8894a8';g.beginPath();g.moveTo(x,b.y+24);g.quadraticCurveTo(x+9,b.y+46,x,b.y+70);g.stroke();g.fillStyle=b.c;g.beginPath();g.ellipse(x,b.y,18,24,0,0,7);g.fill()}
+g.globalAlpha=1})();})();
+</script></body></html>
