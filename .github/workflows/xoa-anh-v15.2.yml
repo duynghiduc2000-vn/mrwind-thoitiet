@@ -1,1 +1,16 @@
-
+name: Xóa ảnh v15.2
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  xoa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Xóa cl01 đến cl10
+        run: |
+          git rm --ignore-unmatch img/cl0[1-9].webp img/cl10.webp
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git diff --cached --quiet || git commit -m "Xóa ảnh v15.2"
+          git push
